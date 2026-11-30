@@ -1,6 +1,5 @@
 import { hash } from 'bcryptjs'
 
-import { prisma } from '@/lib/prisma'
 import type { UsersRepository } from '@/repositories/users-repository'
 
 interface RegisterUseCaseRequest {
