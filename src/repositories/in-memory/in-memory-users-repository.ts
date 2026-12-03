@@ -2,6 +2,16 @@ import type { UsersRepository } from '../users-repository'
 import type { User, Prisma } from '../../../generated/prisma/client'
 
 export class InMemoryUsersRepository implements UsersRepository {
+  async findById(id: string) {
+    const user = this.items.find((item) => item.id === id)
+
+    if (!user) {
+      return null
+    }
+
+    return user
+  }
+
   public items: User[] = []
 
   async findByEmail(email: string) {
