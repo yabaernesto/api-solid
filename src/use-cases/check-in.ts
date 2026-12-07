@@ -3,6 +3,7 @@ import type { CheckInsRepository } from '@/repositories/check-ins-repository'
 import type { CheckIn } from '../../generated/prisma/client'
 import type { GymsRepository } from '@/repositories/gyms-repository'
 import { ResourceNotFoundError } from './errors/resource-not-found-error'
+import { getDistanceBetweenCoordinate } from '@/utils/get-distance-between-cordinates'
 
 interface CheckInUseCaseRequest {
   userId: string
@@ -24,6 +25,8 @@ export class CheckInUseCase {
   async execute({
     userId,
     gymId,
+    userLatitude,
+    userLongitude,
   }: CheckInUseCaseRequest): Promise<CheckInUseCaseResponse> {
     const gym = await this.gymsRepository.findById(gymId)
 
@@ -31,7 +34,24 @@ export class CheckInUseCase {
       throw new ResourceNotFoundError()
     }
 
-    // calculo da distancia entre o usuário e a academia
+    // calculo naval de distancia entre o usuário e a academia
+    const distance = getDistanceBetweenCoordinate(
+      {
+        latitude: userLatitude,
+        longitude: userLongitude,
+      },
+      {
+        latitude: gym.latitude.toNumber(),
+        longitude: gym.longitude.toNumber(),
+      },
+    )
+
+    const MAX_DISTANCE_IN_KILOMETERS = 0.1 // 100m
+
+    // se distancia for maior que 100m
+    if (distance > MAX_DISTANCE_IN_KILOMETERS) {
+      throw new Error()
+    }
 
     const checkInOnSameDay = await this.checkInsRepository.findByUserIdOnDate(
       userId,
