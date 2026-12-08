@@ -2,7 +2,22 @@ POST http://localhost:3333/users
 Content-Type: application/json
 
 {
-  "name": "Samuel",
-  "email": "samuel@gmail.com",
+  "name": "Yaba",
+  "email": "yaba@gmail.com",
   "password": "123456"
 }
+
+###
+
+POST http://localhost:3333/sessions
+Content-Type: application/json
+
+{
+  "email": "yaba@gmail.com",
+  "password": "123456"
+}
+
+###
+
+GET http://localhost:3333/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2ZDExODc1ZC1hMWVkLTQ1NTMtYTQxNC1hMjRmZjRkZTk1YzgiLCJpYXQiOjE3OTY3NDM5OTJ9.zxD9RBteo-MEAogFwZD_5HYZBUNWnIoeqwNKC9RkIVo
