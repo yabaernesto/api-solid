@@ -2,7 +2,16 @@ import type { FastifyInstance } from 'fastify'
 
 import { verifyJWT } from '../../middlewares/verify-jwt'
 
+import { search } from './search'
+import { nearby } from './nearby'
+import { create } from './create'
+
 export async function gymsRoutes(app: FastifyInstance) {
   // hook que o user precisa estar autenticado
   app.addHook('onRequest', verifyJWT)
+
+  app.get('/gyms/search', search)
+  app.get('/gyms/nearby', nearby)
+
+  app.post('/gyms/create', create)
 }
