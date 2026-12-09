@@ -21,10 +21,6 @@ export async function create(request: FastifyRequest, reply: FastifyReply) {
 
   const createGymUseCase = makeCreateGymUseCase()
 
-  if (!phone) {
-    return null
-  }
-
   await createGymUseCase.execute({
     title,
     description,
