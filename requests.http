@@ -2,8 +2,8 @@ POST http://localhost:3333/users
 Content-Type: application/json
 
 {
-  "name": "Yaba",
-  "email": "yaba@gmail.com",
+  "name": "Yaba Admin",
+  "email": "admin@gmail.com",
   "password": "123456"
 }
 
@@ -13,7 +13,7 @@ POST http://localhost:3333/sessions
 Content-Type: application/json
 
 {
-  "email": "yaba@gmail.com",
+  "email": "admin@gmail.com",
   "password": "123456"
 }
 
@@ -26,3 +26,15 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2ZDExODc1Z
 
 PATCH http://localhost:3333/token/refresh
 Cookie: refreshToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2ZDExODc1ZC1hMWVkLTQ1NTMtYTQxNC1hMjRmZjRkZTk1YzgiLCJpYXQiOjE3OTY4MDk2NzcsImV4cCI6MTc5NjgxMDI3N30.4Ve7eOXpGWIO3kRLaZKvxHcSFngTbpJRJGlGWOucOuc
+
+### Create Gym
+POST http://localhost:3333/gyms/create
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": "",
+  "phone": "",
+  "latitude": -17.2092052,
+  "longitude": -49.6401091
+}
