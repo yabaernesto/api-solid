@@ -3,8 +3,6 @@ import { randomUUID } from 'node:crypto'
 import { execSync } from 'node:child_process'
 import type { Environment } from 'vitest/environments'
 
-import { prisma } from '@/lib/prisma'
-
 function generateDatabaseUrl(schema: string) {
   if (!process.env.DATABASE_URL) {
     throw new Error('Please provide a DATABASE_URL env variable')
@@ -32,16 +30,16 @@ export default <Environment>{
       },
     }
   },
-  setup() {
+  async setup() {
     // criar o banco de teste
     const schema = randomUUID()
     const databaseUrl = generateDatabaseUrl(schema)
 
-    console.log(databaseUrl)
-
     process.env.DATABASE_URL = databaseUrl
 
-    execSync('npx prisma migrate deploy')
+    execSync('npx prisma migrate deploy --config=./prisma7.config.ts --schema=./prisma/schema.prisma')
+
+    const { prisma } = await import('@/lib/prisma')
 
     return {
       async teardown() {

@@ -18,7 +18,7 @@ export async function createAndAuthenticateUser(
   })
 
   const authResponse = await request(app.server).post('/sessions').send({
-    email: 'yaba@gmail.com.ao',
+    email: 'johndoe@gmail.com',
     password: '123456',
   })
 
