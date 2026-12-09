@@ -20,4 +20,5 @@ jobs:
           cache-dependency-path: package-lock.json
 
       - run: npm ci
+      - run: npx prisma generate --schema=prisma/schema.prisma
       - run: npm run test
