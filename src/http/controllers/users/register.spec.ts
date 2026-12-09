@@ -15,7 +15,7 @@ describe('Register (e2e)', () => {
   it('should be able to register', async () => {
     const response = await request(app.server).post('/users').send({
       name: 'Manuel',
-      email: 'manuel@gmail.com',
+      email: 'manuel01@gmail.com',
       password: '123456',
     })
 
