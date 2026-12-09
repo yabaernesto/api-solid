@@ -11,7 +11,10 @@ function createPrismaClient() {
     : undefined
 
   const adapter = new PrismaPg(
-    { connectionString },
+    {
+      connectionString,
+      options: schema ? `-c search_path="${schema}"` : undefined,
+    },
     schema ? { schema } : undefined,
   )
 
