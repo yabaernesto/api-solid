@@ -1,0 +1,22 @@
+name: Run Unit Tests
+
+# rodar o ci sempre que houver push
+on: [push]
+
+jobs:
+  run-unit-tests:
+    name: Run Unit Tests
+    # executar os testes em uma maquina ubuntu
+    runs-on: ubuntu-latest
+
+    # passos. O que se pretende que o job execute
+    steps:
+      - uses: actions/setup-node@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - run: npm ci
+      - run: npm run test
